@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Duel — a card duel over a dying fire</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="table">
+  <header id="foe-bar" class="fighter">
+    <div class="portrait foe-portrait" aria-hidden="true">♞</div>
+    <div class="fighter-info">
+      <div class="fighter-name">The Ash Knight <span class="tag">AI rival</span></div>
+      <div class="hp-track"><div id="foe-hp-fill" class="hp-fill foe"></div><span id="foe-hp-text" class="hp-text">20 / 20</span></div>
+      <div class="status-row"><span id="foe-block" class="chip block-chip">🛡 0 block</span><span id="foe-burn" class="chip burn-chip hidden">🔥 burn 0</span><span id="foe-deck" class="chip">deck 15</span></div>
+    </div>
+    <div id="foe-hand" class="foe-hand" aria-label="Opponent hand, face down"></div>
+  </header>
+
+  <section id="arena">
+    <div id="banner">Your move — spend ember, strike true.</div>
+    <div id="played-zone"><div id="played-card" class="played hidden"></div></div>
+    <div id="log" aria-live="polite"></div>
+    <div id="turn-box">
+      <div id="energy" title="Ember energy">◆◆◆</div>
+      <button id="end-turn" type="button">End turn ▸</button>
+    </div>
+  </section>
+
+  <footer id="player-bar" class="fighter">
+    <div class="portrait player-portrait" aria-hidden="true">♟</div>
+    <div class="fighter-info">
+      <div class="fighter-name">You, the Ember Keeper</div>
+      <div class="hp-track"><div id="player-hp-fill" class="hp-fill player"></div><span id="player-hp-text" class="hp-text">20 / 20</span></div>
+      <div class="status-row"><span id="player-block" class="chip block-chip">🛡 0 block</span><span id="player-burn" class="chip burn-chip hidden">🔥 burn 0</span><span id="player-deck" class="chip">deck 15 · discard 0</span></div>
+    </div>
+  </footer>
+  <section id="hand" aria-label="Your hand"></section>
+
+  <div id="overlay">
+    <div class="overlay-card">
+      <div class="flame" aria-hidden="true">🔥</div>
+      <h1 id="overlay-title">EMBER DUEL</h1>
+      <p id="overlay-text">Two keepers. One dying fire. Both at <b>20 health</b>.<br>
+      Each turn you get <b>3 ember ◆</b> and draw up to 5 cards.<br>
+      Strike, guard, burn and mend — first to fall loses the flame.</p>
+      <button id="overlay-btn" type="button">Light the duel</button>
+      <p class="hint">Click a glowing card to play it · block absorbs damage · burn ticks each turn</p>
+    </div>
+  </div>
+</main>
+<script src="cards.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
